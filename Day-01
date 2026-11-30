@@ -1,1 +1,115 @@
+Day 01 – GitHub Repository Creation & Practical Hands-on Experience 🚀
+Date: 30 November 2026
+Topic: Introduction to GitHub, Repository Management, Branches, Commits & Pull Requests
 
+🎯 Learning Objectives : Today's objective was to get familiar with GitHub and understand its basic functionalities through practical implementation.
+A. Create a new GitHub repository.
+B. Understand repository settings and visibility.
+C. Learn how to rename an existing repository.
+D. Create files inside a repository.
+E. Understand branches and commits.
+F. Learn how to edit and update existing files.
+G. Understand the Pull Request (PR) workflow.
+
+
+🛠️ Practical Implementation
+
+1. Creating a New GitHub Repository
+>> My first task was to create a new repository on GitHub to maintain my daily programming learning records.
+Step-1 : Opened GitHub and navigated to the Home page.
+Step-2 : Opened the Menu option.
+Step-3 : Selected All repositories.
+Step-4 : Navigated to My repositories.
+Step-5 : Clicked on the New button to create a repository.
+Step-5 : Entered the repository name and description.
+Step-6 : Set the repository visibility to Public.
+Step-7 : Enabled the Add a README file option.
+Step-8 : Clicked on Create repository.
+Outcome: Successfully created my first repository for documenting my daily learning activities.
+
+2. Renaming an Existing Repository
+>> During repository creation, I accidentally entered an incorrect repository name. Therefore, I learned how to rename an existing repository.
+Step-1 : Navigated to All repositories.
+Step-2 : Opened My repositories.
+Step-3 : Selected the newly created repository.
+Step-4 : Navigated to the Settings section.
+Step-5 : Located the Repository Name field under General settings.
+Step-6 : Entered the correct repository name.
+Step-7 : Clicked on Rename to apply the changes.
+Outcome: Successfully renamed the repository without creating a new one.
+
+3. Creating the First File – Day-01
+>> After successfully creating and renaming the repository, I moved on to my first documentation task.
+Step-1 : Opened my newly created repository.
+Step-2 : Clicked on Add file.
+Step-3 : Selected Create new file.
+Step-4 : Entered Day-01 as the file name (with the appropriate file extension).
+Step-5 : Proceeded to commit the changes.
+Note : At this stage, GitHub provided two options: Commit directly to the main branch and Create a new branch and commit the changes there.I selected the second option to 
+understand how branching works.
+Branch Created: "nileshindiaresult-patch-1"
+Outcome: Successfully created the first file and committed it to a separate branch instead of directly modifying the main branch.
+
+4. Editing the File and Adding Learning Content
+>> While creating the first file, I made a small mistake: I committed the file without adding its actual learning content.
+Instead of deleting the file and starting again, I learned how to edit an existing file and commit additional changes.Step-1 : Navigated to the existing Day-01 file.
+Step-2 : Opened the file and selected the Edit (Pencil) option.
+Step-3 : Added the required learning content.
+Step-4 : Scrolled down to the Commit Changes section.
+Step-5 : Entered an appropriate commit message.
+Step-6 : Selected the existing nileshindiaresult-patch-1 branch.
+Step-7 : Committed the updated changes.
+Outcome: Successfully updated the existing file and created a second commit in the same branch.
+
+5. Understanding Pull Requests and Merging Changes
+
+>> After committing the updated file, I learned how GitHub handles proposed changes through Pull Requests.A new Pull Request (PR) was created to request merging the 
+changes from my feature branch into the main branch.
+Step-1 : Opened the Pull Request option in the repository.
+Step-2 : Reviewed the changes made in the nileshindiaresult-patch-1 branch.
+Step-3 : Checked the changes before merging.
+Step-4 : Submitted the Pull Request.
+Step-5 : Reviewed the proposed changes and proceeded with the merge.
+Outcome: Successfully understood the Pull Request workflow and how changes from a separate branch can be integrated into the main branch.
+
+📚 Key Concepts Learned Today :-
+A. Repository	A place to store and manage project files
+B. Repository Visibility	Difference between Public and Private repositories
+C. README.md	Used to describe a repository and its contents
+D. Branch	Allows independent development without directly modifying the main branch
+E. Commit	Records changes made to repository files
+F. Commit Message	Describes the changes included in a commit
+G. Pull Request	Requests merging changes from one branch into another
+H. Merge	Integrates changes from one branch into another
+
+💡 Challenges Faced & Lessons Learned
+
+Challenge 1: Incorrect Repository Name
+Mistake: Entered an incorrect repository name during creation.
+Solution: Learned how to rename an existing repository through Settings.
+
+Challenge 2: Empty File Commit
+Mistake: Accidentally committed the first file without adding its content.
+Solution: Used the Edit option to add the missing content and created another commit in the same branch.
+
+Key Lesson: Mistakes are part of the learning process. Understanding how to correct them is just as important as learning the correct workflow.
+
+🚀 Today's Learning Outcomes : By completing today's practical exercises, I gained hands-on experience with:
+A. Creating and managing GitHub repositories.
+B. Updating repository settings.
+C. Renaming repositories.
+D. Creating and editing files.
+E. Working with separate branches.
+F. Creating multiple commits.
+G. Understanding Pull Requests and merging changes.
+
+Status: Day 01 Successfully Completed! ✅
+
+🎯 Tomorrow's Learning Goals
+A. Understand Git and its relationship with GitHub.
+B. Learn essential Git commands.
+C. Explore git init, git add, git commit, git push, and git pull.
+D. Understand the difference between local and remote repositories.
+E. Practice Git operations using the terminal.
+
+#100DaysOfCode #GitHubLearning #Git #VersionControl #LearningByDoing #DeveloperJourney
