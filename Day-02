@@ -594,137 +594,75 @@ This resulted in an unexpected Git Bash prompt and the error: bash: cd: too many
 
 ### Challenge 4: Modified File Was Not Staged
 
-**Problem:** After modifying Day-02, `git status` displayed it under Changes not staged for commit.
-
-**Solution:**
-
-```bash
-git add Day-02
-```
-
-Then verified using:
-
-```bash
-git status
-```
-
-**Lesson:** Modifying a file does not automatically stage it. The `git add` command is required before committing.
+>> Problem: After modifying Day-02, `git status` displayed it under Changes not staged for commit.
+>> Solution: git add Day-02
+>> Then verified using: git status
+>> Lesson: Modifying a file does not automatically stage it. The `git add` command is required before committing.
 
 ### Challenge 5: Untracked .vs Folder
 
-**Problem:** Git detected an additional `.vs/` directory.
-
-**Solution:** Instead of staging all files, I specifically staged the required file:
-
-```bash
-git add Day-02
-```
-
-**Lesson:** We should carefully review `git status` before staging files. Unnecessary IDE-generated files should generally be excluded using `.gitignore`.
+>> Problem: Git detected an additional `.vs/` directory.
+>> Solution: Instead of staging all files, I specifically staged the required file: git add Day-02
+>> Lesson: We should carefully review `git status` before staging files. Unnecessary IDE-generated files should generally be excluded using `.gitignore`.
 
 ### Challenge 6: Compare & Pull Request Option Was Not Visible
 
-**Problem:** After pushing changes, GitHub displayed the latest commit and modified file, but the automatic Compare & Pull Request option was not visible.
+>> Problem: After pushing changes, GitHub displayed the latest commit and modified file, but the automatic Compare & Pull Request option was not visible.
+>> Solution: Navigated to Pull Requests and manually created a new Pull Request by selecting `main` as the base branch and `test` as the compare branch.
+>> Lesson: Pull Requests can be created manually, even when GitHub does not display the automatic shortcut.
 
-**Solution:** Navigated to Pull Requests and manually created a new Pull Request by selecting `main` as the base branch and `test` as the compare branch.
-
-**Lesson:** Pull Requests can be created manually, even when GitHub does not display the automatic shortcut.
-
----
 
 # 🎓 16. Key Concepts Learned Today
 
-A. **Git:** Distributed Version Control System used to track project changes.
+A. Git: Distributed Version Control System used to track project changes.
+B. GitHub: Online platform for hosting Git repositories and collaborating with developers.
+C. Local Repository: A Git repository stored on the local computer.
+D. Remote Repository: A Git repository hosted on GitHub or another remote platform.
+E. Clone: Creates a local copy of an existing remote repository.
+F. Fetch: Retrieves remote commits and branch information without automatically merging them.
+G. Pull: Fetches and integrates remote changes into the current local branch.
+H. Push: Sends local commits to the remote repository.
+I. Branch: An independent line of development.
+J. Remote Tracking Branch: A local reference representing the state of a branch on a remote repository.
+K. Working Directory: The location where project files are modified.
+L. Staging Area: An intermediate area where changes are selected before committing.
+M. Commit: A saved snapshot of staged changes in local Git history.
+N. Commit Hash: A unique identifier associated with a Git commit.
+O. Upstream Branch: The remote branch associated with a local branch for tracking and synchronization.
+P. Untracked Files: Files that Git has not yet started tracking.
+Q. Pull Request: A proposal to merge changes from one branch into another.
+R. .gitignore: A file used to specify files and directories that Git should ignore.
 
-B. **GitHub:** Online platform for hosting Git repositories and collaborating with developers.
-
-C. **Local Repository:** A Git repository stored on the local computer.
-
-D. **Remote Repository:** A Git repository hosted on GitHub or another remote platform.
-
-E. **Clone:** Creates a local copy of an existing remote repository.
-
-F. **Fetch:** Retrieves remote commits and branch information without automatically merging them.
-
-G. **Pull:** Fetches and integrates remote changes into the current local branch.
-
-H. **Push:** Sends local commits to the remote repository.
-
-I. **Branch:** An independent line of development.
-
-J. **Remote Tracking Branch:** A local reference representing the state of a branch on a remote repository.
-
-K. **Working Directory:** The location where project files are modified.
-
-L. **Staging Area:** An intermediate area where changes are selected before committing.
-
-M. **Commit:** A saved snapshot of staged changes in local Git history.
-
-N. **Commit Hash:** A unique identifier associated with a Git commit.
-
-O. **Upstream Branch:** The remote branch associated with a local branch for tracking and synchronization.
-
-P. **Untracked Files:** Files that Git has not yet started tracking.
-
-Q. **Pull Request:** A proposal to merge changes from one branch into another.
-
-R. **.gitignore:** A file used to specify files and directories that Git should ignore.
-
----
 
 # 🚀 17. Today's Learning Outcomes
 
 By completing today's practical exercises, I gained hands-on experience with:
-
 A. Understanding Git and GitHub.
-
 B. Understanding Local and Remote repositories.
-
 C. Cloning an existing GitHub repository to a local computer.
-
 D. Navigating directories using Git Bash.
-
 E. Checking the current working directory.
-
 F. Fetching remote branch information.
-
 G. Creating a local branch from an existing remote branch.
-
 H. Understanding branch tracking.
-
 I. Switching between local branches.
-
 J. Synchronizing local branches with remote branches.
-
 K. Opening an existing project in Visual Studio Code.
-
 L. Modifying an existing file locally.
-
 M. Checking modified and untracked files.
-
 N. Staging changes using `git add`.
-
 O. Creating local commits using `git commit`.
-
 P. Pushing local commits to GitHub using `git push`.
-
 Q. Reviewing changes on GitHub.
-
 R. Creating and merging Pull Requests.
-
 S. Understanding how local Git operations connect with the GitHub workflow.
 
----
 
 # 💡 18. Most Important Lesson of Day 02
 
 Yesterday, I learned how to manage files, branches, commits and Pull Requests directly through the GitHub website.
-
 Today, I learned how the same workflow is performed using Git Bash and a local development environment.
-
-The most important workflow I learned today is:
-
-```text
+>> The most important workflow I learned today is:
 GitHub Remote Repository
           |
           | git clone
@@ -758,38 +696,24 @@ Code Review
           | Merge
           ↓
 GitHub Main Branch
-```
 
-**Key Lesson:** Git provides a complete version control workflow that allows developers to manage project changes locally and collaborate through remote repositories.
+>> Key Lesson: Git provides a complete version control workflow that allows developers to manage project changes locally and collaborate through remote repositories.
 
----
 
 # 🎯 19. Tomorrow's Learning Goals – Day 03
 
 For the next learning session, I plan to explore Git commands and concepts in more depth.
-
 A. Understand the Git working directory, staging area and repository in greater detail.
-
 B. Learn how to view commit history using `git log`.
-
 C. Understand how to inspect changes using `git diff`.
-
 D. Learn how to unstage files using `git restore --staged`.
-
 E. Understand how to discard unwanted working-directory changes using `git restore`.
-
 F. Learn the difference between `git fetch` and `git pull` through practical examples.
-
 G. Understand how to create and manage a `.gitignore` file.
-
 H. Practise Git operations using the local repository.
-
 I. Understand how to maintain a clean and organized Git history.
 
----
-
-**Status: Day 02 Successfully Completed! ✅**
-
-**Learning Approach:** Learn → Practise → Make Mistakes → Understand → Implement → Document.
+>> Status: Day 02 Successfully Completed! ✅
+>> Learning Approach: Learn → Practise → Make Mistakes → Understand → Implement → Document.
 
 #100DaysOfCode #GitLearning #GitHubLearning #GitCommands #VersionControl #GitBash #LocalRepository #RemoteRepository #PullRequest #LearningByDoing #DeveloperJourney
