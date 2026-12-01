@@ -354,278 +354,140 @@ ____________________________________________________________________
 | Committed   | Staged changes are saved in local Git history      |
 --------------------------------------------------------------------
 
-**Important Learning:** Git does not automatically include every new or modified file in a commit. We must explicitly stage the files we want to commit.
+>> Important Learning: Git does not automatically include every new or modified file in a commit. We must explicitly stage the files we want to commit.
 
----
 
 # 🌿 8. Understanding Branch Switching with Uncommitted Changes
 
-During today's practical work, I also switched between the `main` and `test` branches while the `Day-02` file had uncommitted modifications.
-
-Commands executed:
-
-```bash
-git checkout main
-```
-
-Output:
-
-```text
+>> During today's practical work, I also switched between the `main` and `test` branches while the `Day-02` file had uncommitted modifications.
+Commands executed: git checkout main
+>> Output:
 M Day-02
 Switched to branch 'main'
-```
 
-Then I checked the branches:
-
-```bash
-git branch
-```
-
+>> Then I checked the branches: git branch
 Output:
-
-```text
 * main
   test
-```
 
-After that, I pulled the latest main branch:
+>> After that, I pulled the latest main branch: git pull origin main
+>> Output: Already up to date.
+>> Then I switched back: git checkout test
+>> And executed: git pull origin test
+>> Output: Already up to date.
+>> Finally: git status
 
-```bash
-git pull origin main
-```
-
-Output:
-
-```text
-Already up to date.
-```
-
-Then I switched back:
-
-```bash
-git checkout test
-```
-
-And executed:
-
-```bash
-git pull origin test
-```
-
-Output:
-
-```text
-Already up to date.
-```
-
-Finally:
-
-```bash
-git status
-```
 
 The `Day-02` file was still showing as modified.
 
 ### What did I learn?
 
 Git can sometimes allow branch switching with uncommitted changes when those changes do not conflict with the target branch.
-
 In my case, the modified `Day-02` file remained in the working directory when I switched branches.
-
-**Important Lesson:** Switching branches with uncommitted changes can be risky. It is better to commit the changes or temporarily save them using `git stash` before switching branches.
-
+>> Important Lesson:** Switching branches with uncommitted changes can be risky. It is better to commit the changes or temporarily save them using `git stash` before switching branches.
 Also, `git pull origin main` was executed while I was on the local `main` branch. It updated that branch; it did not merge main into test.
-
 For future work, I should avoid switching branches unnecessarily while editing files.
 
----
 
 # 📦 9. Understanding the Staging Area – git add
 
 After confirming that the modified `Day-02` file was available on the test branch, I staged the file.
-
-Command:
-
-```bash
-git add Day-02
-```
-
-**What is git add?**
-
-The `git add` command moves selected changes into Git's staging area.
-
+Command: git add Day-02
+>> What is git add? : The `git add` command moves selected changes into Git's staging area.
 The staging area allows us to choose which changes should be included in the next commit.
+>> Examples: Stage one file: git add Day-02
+             Stage multiple files: git add Day-01 Day-02
+             Stage all changes in the current directory: git add .
 
-**Examples:**
-
-Stage one file:
-
-```bash
-git add Day-02
-```
-
-Stage multiple files:
-
-```bash
-git add Day-01 Day-02
-```
-
-Stage all changes in the current directory:
-
-```bash
-git add .
-```
-
-**Important:** `git add .` stages all applicable changes under the current directory, including new files and modifications. Therefore, check the files before using it.
+>> Important: `git add .` stages all applicable changes under the current directory, including new files and modifications. Therefore, check the files before using it.
 
 ### Verifying Staged Changes
 
-Command:
-
-```bash
-git status
-```
-
-**Output received:**
-
-```text
+Command: git status
+>> Output received: 
 On branch test
 Your branch is up to date with 'origin/test'.
+Changes to be committed: modified: Day-02
+Untracked files: .vs/
 
-Changes to be committed:
-
-        modified: Day-02
-
-Untracked files:
-
-        .vs/
-```
-
-**Explanation:**
-
+>> Explanation:
 - `modified: Day-02` under Changes to be committed means the file is successfully staged.
 - `.vs/` remained untracked because I did not add it.
 
-**Outcome:** Successfully staged only the required Day-02 file.
+>> Outcome: Successfully staged only the required Day-02 file.
 
----
 
 # 💾 10. Creating a Local Commit – git commit
 
-After staging the modified file, I created my first local update commit for Day 02.
+>> After staging the modified file, I created my first local update commit for Day 02.
 
-Command:
-
-```bash
-git commit -m "this is the first update commit of the day 2"
-```
-
-**What is git commit?**
-
-The `git commit` command saves the staged changes into the local Git repository.
-
-Every commit creates a snapshot of the changes being recorded.
-
-The `-m` option allows us to provide a commit message describing the changes.
-
-**Output received:**
-
-```text
+Command: git commit -m "this is the first update commit of the day 2"
+>> What is git commit? : The `git commit` command saves the staged changes into the local Git repository.Every commit creates a snapshot of the changes being recorded. The `-m` option allows us to provide a commit message describing the changes.
+>> Output received:
 [test fff30e4] this is the first update commit of the day 2
  1 file changed, 3 insertions(+), 1 deletion(-)
-```
 
-**Understanding the output:**
-
+>> Understanding the output:
 - `test`: The branch where the commit was created.
 - `fff30e4`: Short commit hash identifying the commit.
 - `1 file changed`: One file was included in the commit.
 - `3 insertions(+)`: Three lines were added.
 - `1 deletion(-)`: One line was removed.
 
-**Important Understanding:** A successful commit saves changes locally. It does not automatically send those changes to GitHub.
+>> Important Understanding: A successful commit saves changes locally. It does not automatically send those changes to GitHub.
 
----
 
 # ☁️ 11. Pushing Local Commits to GitHub – git push
 
-After successfully committing the changes locally, I pushed the commit to the remote test branch.
-
-Command:
-
-```bash
-git push origin test
-```
-
-**What is git push?**
-
-The `git push` command sends local commits to the specified remote branch.
-
+>> After successfully committing the changes locally, I pushed the commit to the remote test branch.
+Command: git push origin test
+>> What is git push? : The `git push` command sends local commits to the specified remote branch.
 In this command:
-
 - `git push`: Uploads local commits.
 - `origin`: Specifies the remote GitHub repository.
 - `test`: Specifies the destination remote branch.
 
-**Output received:**
-
-```text
+>> Output received:
 Enumerating objects: 5, done.
 Counting objects: 100% (5/5), done.
 Delta compression using up to 4 threads
 Compressing objects: 100% (2/2), done.
 Writing objects: 100% (3/3), 371 bytes | 371.00 KiB/s, done.
 Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
-
-To https://github.com/nileshindiaresults/Nilesh-Daily-Learning.git
+To https://github.com/xxxxxxxxxxxxxxxxxx/Nilesh-Daily-Learning.git
    89ce609..fff30e4  test -> test
-```
 
-**Understanding the output:**
-
+>> Understanding the output:
 - Git prepared the objects required for transfer.
 - It compressed the changes.
 - It uploaded the required objects to GitHub.
 - The remote test branch was updated from commit `89ce609` to `fff30e4`.
 
-**Outcome:** Successfully pushed the local Day-02 modifications to the remote GitHub test branch.
+>> Outcome: Successfully pushed the local Day-02 modifications to the remote GitHub test branch.
 
 ### Difference Between git commit and git push
+___________________________________________________________________________
+| git commit                         |   git push                         |
+|------------------------------------|------------------------------------|
+| Saves changes locally              | Sends committed changes to GitHub  |
+| Updates local Git history          | Updates the remote branch          |
+| Does not require internet access   | Normally requires network access   |
+| Creates a commit                   | Transfers existing commits         |
+---------------------------------------------------------------------------
 
-| git commit | git push |
-|---|---|
-| Saves changes locally | Sends committed changes to GitHub |
-| Updates local Git history | Updates the remote branch |
-| Does not require internet access | Normally requires network access |
-| Creates a commit | Transfers existing commits |
+>> Key Learning: Commit and Push are two different operations. A commit alone does not update the remote GitHub repository.
 
-**Key Learning:** Commit and Push are two different operations. A commit alone does not update the remote GitHub repository.
-
----
 
 # 🔍 12. Final Repository Status
 
-After pushing the changes, I executed:
-
-```bash
-git status
-```
-
-**Output received:**
-
-```text
+>> After pushing the changes, I executed: git status
+>> Output received: 
 On branch test
 Your branch is up to date with 'origin/test'.
-
-Untracked files:
-
-        .vs/
-
+Untracked files:.vs/
 nothing added to commit but untracked files present
-```
 
-**Explanation:**
-
+>> Explanation:
 - `On branch test`: Currently working on the test branch.
 - `Your branch is up to date`: Local test and remote test are synchronized.
 - `.vs/`: An untracked directory remains in the working directory.
@@ -633,185 +495,102 @@ nothing added to commit but untracked files present
 
 ### Understanding the .vs Folder
 
-During today's practical implementation, Git detected a `.vs/` directory.
+>> During today's practical implementation, Git detected a `.vs/` directory.This directory is generally created by Visual Studio and stores local IDE-related information, such as workspace settings and temporary data.For this documentation repository, I do not need to commit this folder.A useful improvement for future work would be to add `.vs/` to a `.gitignore` file so Git ignores it automatically.Example `.gitignore` entry: .vs/
 
-This directory is generally created by Visual Studio and stores local IDE-related information, such as workspace settings and temporary data.
+>> Important: The `.vs/` directory was not included in today's commit because I staged only `Day-02`.
 
-For this documentation repository, I do not need to commit this folder.
-
-A useful improvement for future work would be to add `.vs/` to a `.gitignore` file so Git ignores it automatically.
-
-Example `.gitignore` entry:
-
-```gitignore
-.vs/
-```
-
-**Important:** The `.vs/` directory was not included in today's commit because I staged only `Day-02`.
-
----
 
 # 🔀 13. Creating and Reviewing a Pull Request on GitHub
 
-After successfully pushing the modified Day-02 file to the remote test branch, I opened my GitHub repository to review the changes.
-
-I observed that:
-
+>> After successfully pushing the modified Day-02 file to the remote test branch, I opened my GitHub repository to review the changes. I observed that:
 - The latest commit was visible on GitHub.
 - The updated Day-02 content was visible.
 - The push operation had successfully updated the remote test branch.
 
-Initially, the automatic **Compare & Pull Request** option was not visible.
-
-Instead of depending on that automatic option, I learned how to create a Pull Request manually.
+>> Initially, the automatic **Compare & Pull Request** option was not visible.Instead of depending on that automatic option, I learned how to create a Pull Request manually.
 
 ### Steps to Create a Pull Request
-
 Step 1: Open the GitHub repository.
-
 Step 2: Navigate to the Pull Requests tab.
-
 Step 3: Click on New Pull Request.
-
 Step 4: Select the following branches:
-
-**Base branch:** `main`
-
-**Compare branch:** `test`
-
+--Base branch: `main`
+--Compare branch: `test`
 Step 5: Review the changes displayed by GitHub.
-
 Step 6: Enter an appropriate Pull Request title.
-
-Example:
-
-`Updated Day 02 Learning Documentation`
-
+Example: `Updated Day 02 Learning Documentation`
 Step 7: Add a description explaining the changes.
-
 Step 8: Click Create Pull Request.
-
 Step 9: Review the changes and proceed with merging.
 
 ### Understanding Base and Compare Branches
 
-| Option | Meaning |
-|---|---|
-| Base: main | The branch that will receive the changes |
+______________________________________________________________
+| Option        |        Meaning                             |
+|---------------|--------------------------------------------|
+| Base: main    | The branch that will receive the changes   |
 | Compare: test | The branch containing the proposed changes |
-
+--------------------------------------------------------------
 Therefore, our Pull Request requests the integration of changes from `test` into `main`.
 
-**Outcome:** Learned how to create a Pull Request manually, review modified files and merge changes into the main branch.
+>> Outcome: Learned how to create a Pull Request manually, review modified files and merge changes into the main branch.
 
 ### Important Learning About Pull Requests
 
-The **Compare & Pull Request** button is only a convenient shortcut.
-
-Even if GitHub does not display that button, a Pull Request can still be created through:
-
-`Pull Requests → New Pull Request`
-
+>> The ""Compare & Pull Request"" button is only a convenient shortcut.Even if GitHub does not display that button, a Pull Request can still be created through: `Pull Requests → New Pull Request`
 Also, if an existing Pull Request from `test` to `main` is still open, additional commits pushed to `test` are automatically included in that same Pull Request. A second Pull Request is not required.
 
----
 
 # 🧠 14. Important Git Commands Learned Today
 
 The following table summarizes the Git commands I practised during today's learning session.
+________________________________________________________________________________________________________________
+| Command                                                | Purpose                                             |
+|--------------------------------------------------------|-----------------------------------------------------|
+| `cd foldername`                                        | Navigate to a directory                             |
+| `pwd`                                                  | Display the current working directory               |
+| `git clone URL`                                        | Clone an existing remote repository locally         |
+| `git status`                                           | Check the current repository status                 |
+| `git branch`                                           | Display local branches                              |
+| `git fetch origin`                                     | Fetch remote branch and commit information          |
+| `git branch -a`                                        | Display local and remote-tracking branches          |
+| `git checkout branchname`                              | Switch to an existing branch                        |
+| `git checkout -b branchname origin/branchname`         | Create a local branch from a remote branch          |
+| `git branch -vv`                                       | Display branch tracking and commit information      |
+| `git pull origin branchname`                           | Fetch and integrate changes from a remote branch    |
+| `code .`                                               | Open the current directory in Visual Studio Code    |
+| `git add filename`                                     | Stage a specific file                               |
+| `git add .`                                            | Stage applicable changes in the current directory   |
+| `git commit -m "message"`                              | Create a local commit                               |
+| `git push origin branchname`                           | Push local commits to a remote branch               |
+----------------------------------------------------------------------------------------------------------------
 
-| Command | Purpose |
-|---|---|
-| `cd foldername` | Navigate to a directory |
-| `pwd` | Display the current working directory |
-| `git clone URL` | Clone an existing remote repository locally |
-| `git status` | Check the current repository status |
-| `git branch` | Display local branches |
-| `git fetch origin` | Fetch remote branch and commit information |
-| `git branch -a` | Display local and remote-tracking branches |
-| `git checkout branchname` | Switch to an existing branch |
-| `git checkout -b branchname origin/branchname` | Create a local branch from a remote branch |
-| `git branch -vv` | Display branch tracking and commit information |
-| `git pull origin branchname` | Fetch and integrate changes from a remote branch |
-| `code .` | Open the current directory in Visual Studio Code |
-| `git add filename` | Stage a specific file |
-| `git add .` | Stage applicable changes in the current directory |
-| `git commit -m "message"` | Create a local commit |
-| `git push origin branchname` | Push local commits to a remote branch |
-
----
 
 # ⚠️ 15. Challenges Faced & Lessons Learned
 
 ### Challenge 1: Incorrect Directory Navigation
 
-**Mistake:** Initially tried to navigate using a Windows-style path directly:
+>> Mistake: Initially tried to navigate using a Windows-style path directly: cd D:\
+This resulted in an unexpected Git Bash prompt and the error: bash: cd: too many arguments
 
-```bash
-cd D:\
-```
-
-This resulted in an unexpected Git Bash prompt and the error:
-
-```text
-bash: cd: too many arguments
-```
-
-**Solution:** Used Git Bash-compatible directory navigation with double quotes:
-
-```bash
-cd "/d/Nilesh/daily Learning git Project"
-```
-
-**Lesson:** Git Bash uses Unix-style path syntax. Double quotes are useful when folder names contain spaces.
+>> Solution: Used Git Bash-compatible directory navigation with double quotes: cd "/d/Nilesh/daily Learning git Project"
+>> Lesson: Git Bash uses Unix-style path syntax. Double quotes are useful when folder names contain spaces.
 
 ### Challenge 2: Local Test Branch Was Not Visible
 
-**Problem:** After cloning the repository, `git branch` displayed only the main branch.
-
-**Solution:**
-
-First fetched remote branch information:
-
-```bash
-git fetch origin
-```
-
-Then checked all branches:
-
-```bash
-git branch -a
-```
-
-Finally created the local test branch:
-
-```bash
-git checkout -b test origin/test
-```
-
-**Lesson:** Cloning a repository normally checks out its default branch. Other remote branches can be fetched and checked out locally when required.
+>> Problem: After cloning the repository, `git branch` displayed only the main branch.
+>> Solution: First fetched remote branch information: git fetch origin
+>> Then checked all branches: git branch -a
+>> Finally created the local test branch: git checkout -b test origin/test
+>> Lesson: Cloning a repository normally checks out its default branch. Other remote branches can be fetched and checked out locally when required.
 
 ### Challenge 3: Incorrect Git Command
 
-**Mistake:** Accidentally executed:
+>> Mistake: Accidentally executed: git branch3
+            Git returned: git: 'branch3' is not a git command.
 
-```bash
-git branch3
-```
-
-Git returned:
-
-```text
-git: 'branch3' is not a git command.
-```
-
-**Solution:** Used the correct command:
-
-```bash
-git branch
-```
-
-**Lesson:** Git commands must follow their correct syntax.
+>> Solution: Used the correct command: git branch
+>> Lesson: Git commands must follow their correct syntax.
 
 ### Challenge 4: Modified File Was Not Staged
 
