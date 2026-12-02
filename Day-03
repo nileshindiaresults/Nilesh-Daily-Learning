@@ -87,8 +87,8 @@ nothing to commit, working tree clean
 ### 5.3 Check Remote Repository Details: git remote -v
 >> Purpose: Displays the remote repositories connected to the local repository.
 >> Our output:
-origin  https://github.com/nileshindiaresults/TaskManagementApp.git (fetch)
-origin  https://github.com/nileshindiaresults/TaskManagementApp.git (push)
+origin  https://github.com/xxxxxxxxxxxxxxxxxxxxx/TaskManagementApp.git (fetch)
+origin  https://github.com/xxxxxxxxxxxxxxxxxxxxx/TaskManagementApp.git (push)
 
 >> Important concepts:
 - `origin` is the default name assigned to the remote repository.
@@ -173,13 +173,13 @@ origin  https://github.com/nileshindiaresults/TaskManagementApp.git (push)
 >> After a successful build, we started the application locally: dotnet run
 >> Purpose: Builds the application when necessary and runs it.
 >> Our terminal displayed:
-Now listening on: http://localhost:5277
+Now listening on: http://localhost:XXXX
 Application started.
 Hosting environment: Development
 Content root path: D:\Nilesh\my Learnings\TaskManagementApp
 
 ### 10.1 Open the Application in a Browser
->> We opened the displayed local address: http://localhost:5277
+>> We opened the displayed local address: http://localhost:XXXX
 >> The ASP.NET Core MVC application was running locally.
 >> Understanding the output:
 - `Now listening on` – The local address where the application is accepting requests.
