@@ -71,99 +71,44 @@ Receiving objects: 100% (3/3), done.
 
 ## 5. Verifying the Cloned Git Repository
 
-After cloning, we checked the repository to understand its current state.
-
-### 5.1 Check Available Local Branches
-
-```bash
-git branch
-```
-
+>> After cloning, we checked the repository to understand its current state.
+### 5.1 Check Available Local Branches: git branch
 >> Purpose: Displays local branches and identifies the currently active branch.
+>> Our output: * main
+>> The asterisk indicates that `main` was the currently checked-out branch.
 
-Our output:
-
-```text
-* main
-```
-
-The asterisk indicates that `main` was the currently checked-out branch.
-
-### 5.2 Check Repository Status
-
-```bash
-git status
-```
-
+### 5.2 Check Repository Status: git status
 >> Purpose: Displays the current branch and the status of tracked and untracked files.
-
-Our output:
-
-```text
-On branch main
+>> Our output: On branch main
 Your branch is up to date with 'origin/main'.
-
 nothing to commit, working tree clean
-```
-
 >> Learning: A clean working tree means Git has no uncommitted changes to report.
 
-### 5.3 Check Remote Repository Details
-
-```bash
-git remote -v
-```
-
+### 5.3 Check Remote Repository Details: git remote -v
 >> Purpose: Displays the remote repositories connected to the local repository.
-
-Our output:
-
-```text
+>> Our output:
 origin  https://github.com/nileshindiaresults/TaskManagementApp.git (fetch)
 origin  https://github.com/nileshindiaresults/TaskManagementApp.git (push)
-```
 
-**Important concepts:**
-
+>> Important concepts:
 - `origin` is the default name assigned to the remote repository.
 - `fetch` is the remote address used to retrieve information and changes.
 - `push` is the remote address used to publish local commits.
 
----
 
 ## 6. Creating a Feature Branch Before Project Setup
 
-We followed a feature-branch workflow instead of directly creating project files on `main`.
+>> We followed a feature-branch workflow instead of directly creating project files on `main`.
 
-### 6.1 Create and Switch to a New Branch
-
-```bash
-git checkout -b feature/project-setup
-```
-
+###6.1 Create and Switch to a New Branch: git checkout -b feature/project-setup
 >> Purpose: Creates a new branch and immediately switches to it.
+>> Our output: Switched to a new branch 'feature/project-setup'
 
-Our output:
-
-```text
-Switched to a new branch 'feature/project-setup'
-```
-
-### 6.2 Verify the Active Branch
-
-```bash
-git branch
-```
-
-Our output:
-
-```text
+### 6.2 Verify the Active Branch: git branch
+>> Our output:
 * feature/project-setup
   main
-```
-
-**Why did we create a feature branch?**
-
+>> Why did we create a feature branch?: 
 - `main` remains our stable branch.
 - Project setup work is performed separately.
 - Changes can be reviewed before merging.
@@ -171,39 +116,24 @@ Our output:
 
 >> Learning: A feature branch provides isolation for development work and helps maintain a clean main branch.
 
----
 
 ## 7. Creating the ASP.NET Core MVC Project
 
-Once we were inside the cloned repository and had switched to the feature branch, we generated the MVC application.
-
-### 7.1 Create the MVC Project Using .NET CLI
-
-```bash
-dotnet new mvc --framework net10.0
-```
-
+>> Once we were inside the cloned repository and had switched to the feature branch, we generated the MVC application.
+### 7.1 Create the MVC Project Using .NET CLI: dotnet new mvc --framework net10.0
 >> Purpose: Generates a new ASP.NET Core MVC application using the .NET 10 framework.
-
-The command uses:
-
+>> The command uses:
 - `dotnet`: The .NET command-line interface.
 - `new`: Creates a new project from a template.
 - `mvc`: Selects the ASP.NET Core Model-View-Controller template.
 - `--framework net10.0`: Targets the .NET 10 framework.
 
-Our output:
-
-```text
-The template "ASP.NET Core Web App (Model-View-Controller)" was created successfully.
-```
-
-The project was generated in the current repository directory.
+>> Our output: The template "ASP.NET Core Web App (Model-View-Controller)" was created successfully.
+>> The project was generated in the current repository directory.
 
 ### 7.2 What Did the MVC Template Create?
 
-The generated project included the standard MVC structure, such as:
-
+>> The generated project included the standard MVC structure, such as:
 - `Controllers` – Handles incoming requests and application flow.
 - `Models` – Contains application data and domain models.
 - `Views` – Contains Razor views used to display the UI.
@@ -215,23 +145,13 @@ The generated project included the standard MVC structure, such as:
 
 >> Learning: We did not manually create the initial MVC folders and files. The .NET CLI generated the standard project structure for us.
 
----
-
 ## 8. Restoring Project Dependencies
 
-After creating the project, we checked that its required dependencies were available.
-
-```bash
-dotnet restore
-```
-
+>> After creating the project, we checked that its required dependencies were available: dotnet restore
 >> Purpose: Restores the NuGet packages required by the project.
-
-The MVC template had already performed package restoration as part of its post-creation actions. We ran this command separately to understand and verify the restore process.
-
+>> The MVC template had already performed package restoration as part of its post-creation actions. We ran this command separately to understand and verify the restore process.
 >> Learning: Package restoration makes the dependencies specified by the project available for building and running the application.
 
----
 
 ## 9. Building the Project
 
