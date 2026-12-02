@@ -5,14 +5,10 @@ Project: TaskManagementApp
 Technology: ASP.NET Core MVC, .NET 10, C#, Git and GitHub  
 Environment: Windows, Git Bash, Visual Studio / VS Code
 
----
 
 ## 1. Learning Objectives
 
-In Day 03, we focused on understanding how to create an ASP.NET Core MVC project inside a Git-managed repository and how to run it locally.
-
-By the end of this session, we learned:
-
+>> In Day 03, we focused on understanding how to create an ASP.NET Core MVC project inside a Git-managed repository and how to run it locally. By the end of this session, we learned:
 1. How to verify Git and .NET SDK installations.
 2. How to navigate between directories using Git Bash.
 3. How to clone an existing GitHub repository.
@@ -22,57 +18,23 @@ By the end of this session, we learned:
 7. How to restore dependencies, build the project and run the application.
 8. How to understand the relationship between Git commands and .NET CLI commands.
 
----
 
 ## 2. Understanding the Development Environment
 
-Before creating the project, we checked the installed versions of Git and .NET.
+>> Before creating the project, we checked the installed versions of Git and .NET.
+### 2.1 Check Git Version : git --version
+>> Purpose: Displays the installed Git version.
+>> Our output: git version 2.56.0.windows.2
 
-### 2.1 Check Git Version
+### 2.2 Check .NET SDK Version: dotnet --version
+>> Purpose: Displays the currently selected .NET SDK version.
+>> Our output: 10.0.401
 
-```bash
-git --version
-```
+### 2.3 List Installed .NET SDKs: dotnet --list-sdks
+>> Purpose: Displays all .NET SDK versions installed on the system.
+>> Our output: 10.0.401 [C:\Program Files\dotnet\sdk]
+>> Learning: Git is used for source-code version control, whereas the .NET CLI is used to create, restore, build and run .NET applications.
 
-**Purpose:** Displays the installed Git version.
-
-Our output:
-
-```text
-git version 2.56.0.windows.2
-```
-
-### 2.2 Check .NET SDK Version
-
-```bash
-dotnet --version
-```
-
-**Purpose:** Displays the currently selected .NET SDK version.
-
-Our output:
-
-```text
-10.0.401
-```
-
-### 2.3 List Installed .NET SDKs
-
-```bash
-dotnet --list-sdks
-```
-
-**Purpose:** Displays all .NET SDK versions installed on the system.
-
-Our output:
-
-```text
-10.0.401 [C:\Program Files\dotnet\sdk]
-```
-
-**Learning:** Git is used for source-code version control, whereas the .NET CLI is used to create, restore, build and run .NET applications.
-
----
 
 ## 3. Navigating to the Project Directory
 
