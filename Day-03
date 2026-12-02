@@ -155,23 +155,11 @@ origin  https://github.com/nileshindiaresults/TaskManagementApp.git (push)
 
 ## 9. Building the Project
 
-After restoring dependencies, we compiled the project.
-
-```bash
-dotnet build
-```
-
+>> After restoring dependencies, we compiled the project: dotnet build
 >> Purpose: Builds the application and checks whether the code compiles successfully.
-
-Our output included:
-
-```text
-TaskManagementApp net10.0 succeeded
-Build succeeded.
-```
-
-**What happens during a build?**
-
+>> Our output included: TaskManagementApp net10.0 succeeded
+						Build succeeded.
+>> What happens during a build?: 
 1. The project dependencies are checked.
 2. The C# source files are compiled.
 3. Compilation errors are reported if present.
@@ -179,197 +167,131 @@ Build succeeded.
 
 >> Learning: A successful build confirms that the application compiles successfully. It does not, by itself, confirm that every application feature works correctly at runtime.
 
----
 
 ## 10. Running the ASP.NET Core Application
 
-After a successful build, we started the application locally.
-
-```bash
-dotnet run
-```
-
+>> After a successful build, we started the application locally: dotnet run
 >> Purpose: Builds the application when necessary and runs it.
-
-Our terminal displayed:
-
-```text
+>> Our terminal displayed:
 Now listening on: http://localhost:5277
 Application started.
 Hosting environment: Development
 Content root path: D:\Nilesh\my Learnings\TaskManagementApp
-```
 
 ### 10.1 Open the Application in a Browser
-
-We opened the displayed local address:
-
-```text
-http://localhost:5277
-```
-
-The ASP.NET Core MVC application was running locally.
-
-**Understanding the output:**
-
+>> We opened the displayed local address: http://localhost:5277
+>> The ASP.NET Core MVC application was running locally.
+>> Understanding the output:
 - `Now listening on` – The local address where the application is accepting requests.
 - `Application started` – The application started successfully.
 - `Hosting environment: Development` – The application is running in the Development environment.
 - `Content root path` – The physical directory from which the application runs.
 
 ### 10.2 Stop the Running Application
-
-When running the application in the terminal, we can stop it using:
-
-```text
-Ctrl + C
-```
-
+>> When running the application in the terminal, we can stop it using: Ctrl + C
 >> Purpose: Sends an interrupt to stop the running application.
+>> We started the application again with `dotnet run` when we needed to continue testing.
 
-We started the application again with `dotnet run` when we needed to continue testing.
-
----
 
 ## 11. Additional .NET CLI Commands Used During Project Development
 
-After the initial MVC project setup, we continued using the .NET CLI while developing the Task Management App.
+>> After the initial MVC project setup, we continued using the .NET CLI while developing the Task Management App.
+>> These commands are useful to understand as part of the overall project workflow.
 
-These commands are useful to understand as part of the overall project workflow.
-
-### 11.1 Add a NuGet Package
-
-```bash
-dotnet add package Microsoft.Data.SqlClient
-```
-
+### 11.1 Add a NuGet Package: dotnet add package Microsoft.Data.SqlClient
 >> Purpose: Adds the specified NuGet package to the project.
+>> We used this command when preparing SQL Server database connectivity.
 
-We used this command when preparing SQL Server database connectivity.
-
-### 11.2 List Installed Project Packages
-
-```bash
-dotnet list package
-```
-
+### 11.2 List Installed Project Packages: dotnet list package
 >> Purpose: Displays the NuGet packages referenced by the project.
+>> This helped us verify that `Microsoft.Data.SqlClient` had been added successfully.
 
-This helped us verify that `Microsoft.Data.SqlClient` had been added successfully.
-
----
 
 ## 12. Git Commands Used During Project Setup and Development
 
-After creating the project, we used Git to track and publish our work.
-
-The following commands were part of our project workflow.
-
-| Command | Purpose |
-|---|---|
-| `git status` | Checks the current working-tree status. |
-| `git add .` | Stages all eligible changes in the current directory and its subdirectories. |
-| `git add Models/` | Stages changes from the Models directory only. |
-| `git status --short` | Displays a compact view of file changes. |
-| `git diff --check` | Checks for whitespace errors in changes. |
-| `git commit -m "message"` | Creates a commit with a descriptive message. |
-| `git log -1 --oneline` | Displays the latest commit in a compact format. |
-| `git log --oneline --decorate -5` | Displays the latest five commits with branch/tag decorations. |
-| `git push -u origin feature/project-setup` | Pushes a local branch and establishes upstream tracking. |
-| `git push` | Pushes commits to the configured upstream branch. |
-| `git branch -vv` | Displays local branches and their upstream tracking information. |
-| `git fetch origin` | Retrieves remote repository information without merging it into the current branch. |
-| `git pull origin main` | Fetches and integrates changes from the specified remote branch. |
-| `git checkout main` | Switches to the local main branch. |
-| `git checkout -b feature/add-task-model origin/feature/add-task-model` | Creates a local tracking branch from an existing remote branch. |
-| `git restore Views/Home/Index.cshtml` | Discards unstaged changes in the specified file and restores its last committed version. |
-
+>> After creating the project, we used Git to track and publish our work.
+>> The following commands were part of our project workflow.
+_____________________________________________________________________________________
+| Command																			| 
+|-----------------------------------------------------------------------------------|
+| `git status`																		| 
+| `git add .`																		| 
+| `git add Models/`							   										|
+| `git status --short`																|
+| `git diff --check`																|
+| `git commit -m "message"`															|
+| `git log -1 --oneline`															|
+| `git log --oneline --decorate -5`													|
+| `git push -u origin feature/project-setup`										|
+| `git push`																		|
+| `git branch -vv`																	|
+| `git fetch origin`																|
+| `git pull origin main`															|
+| `git checkout main`																|
+| `git checkout -b feature/add-task-model origin/feature/add-task-model`			| 
+| `git restore Views/Home/Index.cshtml`												| 
+-------------------------------------------------------------------------------------
 ### Important: Understanding the Git Workflow
-
-The basic sequence for saving and publishing changes is:
-
+>> The basic sequence for saving and publishing changes is:
 1. Check the changes using `git status`.
 2. Stage the required files using `git add`.
 3. Review staged changes using `git status`.
 4. Create a commit using `git commit`.
 5. Push the commit to GitHub using `git push`.
+>> We followed this workflow while setting up the project and later while adding application features.
 
-We followed this workflow while setting up the project and later while adding application features.
-
----
 
 ## 13. Understanding Git Commands vs .NET CLI Commands
 
-One important learning from this practical session is that Git and .NET CLI perform different responsibilities.
-
-| Git | .NET CLI |
-|---|---|
-| Manages source-code history. | Creates and manages .NET projects. |
-| Creates and switches branches. | Restores NuGet dependencies. |
-| Tracks file changes. | Builds the application. |
-| Creates commits. | Runs the application. |
-| Pushes changes to GitHub. | Adds project packages. |
-
-**Example:**
-
-```bash
-git checkout -b feature/project-setup
-dotnet new mvc --framework net10.0
-dotnet restore
-dotnet build
-dotnet run
-```
-
-Here:
-
+>> One important learning from this practical session is that Git and .NET CLI perform different responsibilities.
+________________________________________________________________________________________________________________
+| Git                                                     |      .NET CLI                                      |
+|---------------------------------------------------------|----------------------------------------------------|
+| Manages source-code history.                            | Creates and manages .NET projects.                 |
+| Creates and switches branches.                          | Restores NuGet dependencies.                       |
+| Tracks file changes.                                    | Builds the application.                            |
+| Creates commits.                                        | Runs the application.                              |
+| Pushes changes to GitHub.                               | Adds project packages.                             |
+----------------------------------------------------------------------------------------------------------------
+>> Example:git checkout -b feature/project-setup
+			dotnet new mvc --framework net10.0
+			dotnet restore
+			dotnet build
+			dotnet run
+>> Here:
 - The first command creates a separate Git development branch.
 - The remaining commands generate, prepare, compile and run the MVC application.
 
-Git does not create the MVC application. The .NET CLI does that. Git manages the application's source-code history.
-
----
+>> Git does not create the MVC application. The .NET CLI does that. Git manages the application's source-code history.
+ 
 
 ## 14. Common Issues and Lessons Learned
 
 ### 14.1 Directory Not Found
-
-We initially tried navigating to a directory using an incorrect path.
-
-**Lesson:** Verify the actual directory name and location before using `cd`.
-
-When directory names contain spaces, enclose the path in quotation marks.
+>> We initially tried navigating to a directory using an incorrect path.
+>> Lesson: Verify the actual directory name and location before using `cd`.
+>> When directory names contain spaces, enclose the path in quotation marks.
 
 ### 14.2 Running Commands in the Wrong Directory
-
-Commands such as `dotnet new mvc` create project files in the current working directory.
-
-**Lesson:** Always verify the current directory using `pwd` before generating a project.
+>> Commands such as `dotnet new mvc` create project files in the current working directory.
+>> Lesson: Always verify the current directory using `pwd` before generating a project.
 
 ### 14.3 Why Did We Use a Feature Branch?
-
-We did not want to perform the initial project setup directly on `main`.
-
-**Lesson:** Create a feature branch for development work and keep `main` stable.
+>> We did not want to perform the initial project setup directly on `main`.
+>> Lesson: Create a feature branch for development work and keep `main` stable.
 
 ### 14.4 Why Run Restore and Build Separately?
-
-The MVC template automatically restored dependencies, but we also executed the restore and build commands ourselves.
-
-**Lesson:** Understanding each command separately helps us identify dependency issues and compilation errors.
+>> The MVC template automatically restored dependencies, but we also executed the restore and build commands ourselves.
+>> Lesson: Understanding each command separately helps us identify dependency issues and compilation errors.
 
 ### 14.5 Why Did the Application Stop?
+>> When we pressed `Ctrl + C`, the running application shut down.
+>> Lesson: This is the normal way to stop a locally running application from the terminal. We can start it again with `dotnet run`.
 
-When we pressed `Ctrl + C`, the running application shut down.
-
-**Lesson:** This is the normal way to stop a locally running application from the terminal. We can start it again with `dotnet run`.
-
----
 
 ## 15. Complete Practical Workflow – Quick Revision
 
-The following is the consolidated command sequence for creating and running the MVC project from the GitHub repository.
-
-```bash
+>> The following is the consolidated command sequence for creating and running the MVC project from the GitHub repository.
 # 1. Verify installed tools
 git --version
 dotnet --version
@@ -379,7 +301,7 @@ dotnet --list-sdks
 cd "/d/Nilesh/My Learnings"
 
 # 3. Clone the GitHub repository
-git clone https://github.com/nileshindiaresults/TaskManagementApp.git
+git clone https://github.com/xxxxxxxxxxxxxxxxxxxxxxxxxxx/TaskManagementApp.git
 
 # 4. Enter the repository
 cd TaskManagementApp
@@ -404,18 +326,14 @@ dotnet build
 
 # 10. Run the application
 dotnet run
-```
 
-Open the localhost address displayed in the terminal to view the application.
-
-To stop the application, press `Ctrl + C`.
-
----
+>> Open the localhost address displayed in the terminal to view the application.
+>> To stop the application, press `Ctrl + C`.
+ 
 
 ## 16. Final Learning Outcome
 
-By completing this practical session, we successfully:
-
+>> By completing this practical session, we successfully:
 - Verified Git and .NET SDK installations.
 - Navigated to the required working directory through Git Bash.
 - Cloned the TaskManagementApp repository from GitHub.
@@ -427,6 +345,10 @@ By completing this practical session, we successfully:
 - Ran the application on the local development server.
 - Understood how Git and .NET CLI commands work together during project development.
 
-**Final takeaway:** Git manages the version history and collaboration workflow, while the .NET CLI manages the creation, restoration, compilation and execution of the ASP.NET Core application.
+>> Final takeaway: Git manages the version history and collaboration workflow, while the .NET CLI manages the creation, restoration, compilation and execution of the ASP.NET Core application.
+>> This practical foundation will be used in the upcoming development phases of our Task Management App.
 
-This practical foundation will be used in the upcoming development phases of our Task Management App.
+>> Status: Day 03 Successfully Completed! ✅
+>> Learning Approach: Learn → Practise → Make Mistakes → Understand → Implement → Document.
+
+#100DaysOfCode #GitLearning #GitHubLearning #GitCommands #VersionControl #GitBash #LocalRepository #RemoteRepository #PullRequest #LearningByDoing #DeveloperJourney
