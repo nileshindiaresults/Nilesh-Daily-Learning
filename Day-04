@@ -1,0 +1,65 @@
+# Day 04 – Useful Git Commands
+
+Date: 04 December 2026  
+Topic: Useful Git Commands for Repository Management
+
+## 1. Learning Objectives
+
+>> Today I learned some additional Git commands that help developers inspect repository files, understand ignored files, and manage branches and contributors.
+
+## 2. New Git Commands
+
+### 1. git ls-files: Displays the files currently tracked by Git.
+# List all tracked files: git ls-files
+# List tracked files inside a particular folder
+git ls-files Day-01/
+
+>> Use: Helps identify which files Git is tracking in a repository.
+
+### 2. git check-ignore
+
+>> Identifies whether a file is ignored by Git and which `.gitignore` rule is responsible.
+# Check whether a file is ignored : git check-ignore appsettings.Development.json
+# Show the matching .gitignore rule : git check-ignore -v appsettings.Development.json
+
+>> Use: Useful when a file is not appearing in Git changes because it is covered by `.gitignore`.
+
+### 3. git branch --merged
+
+>> Displays branches whose changes have already been merged into the current branch.: git branch --merged
+>> To see branches that have not yet been merged: git branch --no-merged
+
+>> Use: Helps identify completed feature branches and branches that may still contain unmerged work.
+
+### 4. git shortlog
+
+>> Displays a summarized commit history grouped by author.
+# Show contributors and their commit counts : git shortlog -s -n
+# Include email addresses : git shortlog -s -n -e
+
+>> Use: Helps understand contribution activity in a Git repository.
+
+### 5. git rev-parse
+
+>> Displays information about the current repository and its Git references.
+# Display the root directory of the repository : git rev-parse --show-toplevel
+# Display the current commit ID : git rev-parse HEAD
+
+>> Use: Useful when working with scripts or when we need to identify the repository's root directory and current commit.
+
+## 3. Learning Outcome
+
+>> Today I learned five additional Git commands:
+- `git ls-files` – List tracked files.
+- `git check-ignore` – Identify ignored files and matching rules.
+- `git branch --merged` – Identify merged branches.
+- `git shortlog` – View summarized contributor history.
+- `git rev-parse` – Inspect repository and commit information.
+
+>> These commands improve my understanding of Git repository management and will be useful in day-to-day development work.
+>> Day 04 Learning Key Takeways: New Git commands studied and documented. Practical execution will be covered in a future session.
+
+>> Status: Day 04 Successfully Completed! ✅
+>> Learning Approach: Learn → Practise → Make Mistakes → Understand → Implement → Document.
+
+#100DaysOfCode #GitLearning #GitHubLearning #GitCommands #VersionControl #GitBash #LocalRepository #RemoteRepository #PullRequest #LearningByDoing #DeveloperJourney
