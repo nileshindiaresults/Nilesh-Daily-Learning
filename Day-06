@@ -1,75 +1,74 @@
 # Day 06 – Advanced Git Repository Inspection & Recovery Commands
 
-**Date:** 08 December 2026
+>> Date: 08 December 2026
+>> Topic: Useful Advanced Git Commands
 
-## Objective
-Learn five additional Git commands for inspecting repository history, checking file attributes, validating changes, and troubleshooting repository configuration.
+## Objective : Learn additional Git commands for inspecting repository history, checking file attributes, validating changes, troubleshooting configuration, and understanding selective staging.
 
 ### 1. `git reflog`
-
-**Purpose:** Displays the history of changes made to HEAD, including branch switches, commits, resets, and other reference movements.
-
-**Example:**
-```bash
-git reflog
-```
-
-**Practical Use:** Helps recover a commit or previous HEAD position after accidentally resetting or moving a branch.
+>> Purpose: Displays the history of changes made to HEAD, including branch switches, commits, resets, and other reference movements. Example : git reflog
+>> Practical Use: Helps recover a commit or previous HEAD position after accidentally resetting or moving a branch.
 
 ### 2. `git diff --check`
-
-**Purpose:** Checks changes for whitespace errors, such as trailing spaces and whitespace problems.
-
-**Example:**
-```bash
-git diff --check
-```
-
-**Practical Use:** Helps identify formatting issues before committing code.
+>> Purpose: Checks changes for whitespace errors, such as trailing spaces and whitespace problems. Example: git diff --check
+>> Practical Use: Helps identify formatting issues before committing code.
 
 ### 3. `git check-attr`
-
-**Purpose:** Checks which Git attributes are applied to a particular file.
-
-**Example:**
-```bash
-git check-attr -a -- README.md
-```
-
-**Practical Use:** Helps understand file-specific Git settings defined through `.gitattributes`.
+>> Purpose: Checks which Git attributes are applied to a particular file. Example: git check-attr -a -- README.md
+>> Practical Use: Helps understand file-specific Git settings defined through `.gitattributes`.
 
 ### 4. `git config --show-origin`
-
-**Purpose:** Displays Git configuration values along with the configuration file from which they are loaded.
-
-**Example:**
-```bash
-git config --show-origin --list
-```
-
-**Practical Use:** Helps troubleshoot Git settings configured at system, global, or repository level.
+>> Purpose: Displays Git configuration values along with the configuration file from which they are loaded. 
+Example: git config --show-origin --list
+>> Practical Use: Helps troubleshoot Git settings configured at system, global, or repository level.
 
 ### 5. `git fsck --full`
+>> Purpose: Checks the integrity and connectivity of objects stored in the Git repository. Example: git fsck --full
+>> Practical Use: Helps investigate repository integrity issues and identify unreachable or corrupted Git objects.
 
-**Purpose:** Checks the integrity and connectivity of objects stored in the Git repository.
+### 6. Difference Between `git add .` and `git add Day-06/`
+>> Purpose: Understand how to stage all changes or selectively stage changes from a particular directory.
+>> A. `git add .` : Stages all eligible new, modified, and deleted files inside the current directory and its subdirectories.
+	Example: git add .
+>> Practical Use: Useful when we want to stage all changes made within the current project directory.
 
-**Example:**
-```bash
-git fsck --full
-```
+>> B. `git add Day-06/` : Stages eligible new, modified, and deleted files only inside the specified `Day-06` directory.
+>> Example: git add Day-06/
+>> Practical Use: Useful when we want to commit only Day-06 learning material without staging unrelated changes from other folders.
 
-**Practical Use:** Helps investigate repository integrity issues and identify unreachable or corrupted Git objects.
+>> Practical Comparison:
 
----
+Suppose our repository contains these changes:
+_________________________________________________________
+| File                      | Change                    |
+|---------------------------|---------------------------|
+| `Day-06/README.md`		| New file                  |
+| `Day-05/README.md`		| Modified                  |
+| `README.md`               | Modified                  |
+---------------------------------------------------------
+_______________________________________________________________________________________________________
+| Command                             | Changes staged                                                |
+|-------------------------------------|---------------------------------------------------------------|
+| `git add .`                         | All three changes (when run from the repository root)         |
+| `git add Day-06/`                   | Only changes inside Day-06                                    |
+-------------------------------------------------------------------------------------------------------
+
+>> Important Learning: The `.` represents the current directory, whereas `Day-06/` specifies a particular directory.
+>> Best Practice: Use `git status` before staging and `git diff --cached` after staging to verify exactly what will be included in the next commit.
 
 ## Day-06 Learning Summary
 
-Today I learned five additional Git commands:
-
+>> Today I learned six additional Git concepts and commands:
 1. `git reflog` – Inspect reference history and recover previous HEAD positions.
 2. `git diff --check` – Identify whitespace errors before committing.
 3. `git check-attr` – Inspect Git attributes applied to files.
 4. `git config --show-origin` – Identify where Git configuration values originate.
 5. `git fsck --full` – Verify repository object integrity.
+6. `git add .` vs `git add Day-06/` – Understand staging all changes versus selectively staging a directory.
 
-**Learning Outcome:** Improved understanding of Git repository troubleshooting, configuration inspection, change validation, and recovery.
+>> Status: Day 06 Successfully Completed! ✅
+>> Learning Approach: Learn → Practise → Make Mistakes → Understand → Implement → Document.
+
+>> Learning Outcome: Improved understanding of Git repository troubleshooting, configuration inspection, change validation, recovery, and selective staging.
+
+#100DaysOfCode #GitLearning #GitHubLearning #GitCommands #VersionControl #GitBash #LocalRepository #RemoteRepository #PullRequest #LearningByDoing #DeveloperJourney
