@@ -1,0 +1,69 @@
+# Day 05 – Advanced Git Repository Utilities
+
+Date: 07 December 2026  
+Topic: Advanced Git Commands
+
+## 1. Learning Objectives
+>> Today I learned five additional Git commands that help developers manage repository backups, work with multiple branches, and handle large repositories efficiently.
+
+## 2. New Git Commands
+
+### 1. git archive
+>> Creates an archive of repository files without including Git history.
+# Create a ZIP archive of the current HEAD : git archive --format=zip -o project.zip HEAD
+>> Use: Useful when we need to share or distribute the source code without sharing the `.git` directory.
+
+### 2. git bundle
+>> Creates a portable file containing Git repository data and history.
+# Create a bundle containing all branches : git bundle create backup.bundle --all
+# Verify the bundle : git bundle verify backup.bundle
+>> Use: Useful for backing up or transferring repository history without directly using a remote Git server.
+
+### 3. git worktree
+>> Allows us to work with multiple branches in separate directories using the same Git repository.
+# Create another working directory for a branch : git worktree add ../bug-fix feature/bug-fix
+# List working directories : git worktree list
+# Remove a working directory : git worktree remove ../bug-fix
+>> Use: Useful when we need to work on multiple branches simultaneously without repeatedly switching branches in one directory.
+
+### 4. git sparse-checkout
+>> Allows us to check out only selected folders from a repository instead of the complete working tree.
+# Enable sparse checkout : git sparse-checkout init --cone
+# Select a specific folder : git sparse-checkout set Day-01 Day-02
+# View selected folders : git sparse-checkout list
+>> Use: Useful when working with large repositories where we need only specific folders.
+
+### 5. git rerere
+>> Stands for *Reuse Recorded Resolution*. It remembers how merge conflicts were resolved and can reuse those resolutions when similar conflicts occur again.
+# Enable rerere : git config rerere.enabled true
+# View rerere status : git rerere status
+# Reuse previously recorded conflict resolutions : git rerere
+>> Use: Helpful when the same merge conflicts occur repeatedly during development.
+
+## 3. Quick Reference
+_________________________________________________________________________________________________________
+| Command                                      | Purpose												|
+|----------------------------------------------|--------------------------------------------------------|
+| `git archive`                                | Export repository files								|
+| `git bundle`                                 | Create a portable repository backup					|
+| `git worktree`                               | Work with multiple branches in separate directories    |
+| `git sparse-checkout`                        | Check out selected repository folders					|
+| `git rerere`                                 | Reuse previously resolved merge conflicts				|
+---------------------------------------------------------------------------------------------------------
+
+## 4. Learning Outcome
+
+>> Today I learned five additional Git utilities that provide more flexibility in repository management.
+These commands are useful for:
+- Sharing source code archives.
+- Creating portable repository backups.
+- Working on multiple branches simultaneously.
+- Managing large repositories efficiently.
+- Reusing previously resolved merge conflicts.
+
+>> Day 05 Learning Status: Commands studied and documented. Practical execution will be covered in future sessions.
+
+>> Status: Day 05 Successfully Completed! ✅
+>> Learning Approach: Learn → Practise → Make Mistakes → Understand → Implement → Document.
+
+#100DaysOfCode #GitLearning #GitHubLearning #GitCommands #VersionControl #GitBash #LocalRepository #RemoteRepository #PullRequest #LearningByDoing #DeveloperJourney
