@@ -1,135 +1,60 @@
 # Day 07 – Git History Investigation & Commit Management Commands
 
-**Date:** 09 December 2026
+>> Date: 09 December 2026
+>> Topic: Useful Advanced Git Commands
 
-## Objective
-
-Learn five additional Git commands to investigate code history, identify bugs, safely undo commits, reuse commits across branches, and manage project versions.
+## Objective : Learn five additional Git commands to investigate code history, identify bugs, safely undo commits, reuse commits across branches, and manage project versions.
 
 ### 1. `git blame`
-
-**Purpose:** Shows who last modified each line of a particular file and the corresponding commit information.
-
-**Example:**
-```bash
-git blame Controllers/TaskController.cs
-```
-
-To inspect only specific lines:
-
-```bash
-git blame -L 10,30 Controllers/TaskController.cs
-```
-
-**Practical Use:** Useful when investigating code changes, identifying the commit responsible for a particular line, or understanding when and by whom code was modified.
+>> Purpose: Shows who last modified each line of a particular file and the corresponding commit information. 
+	Example: git blame Controllers/TaskController.cs
+>> To inspect only specific lines: git blame -L 10,30 Controllers/TaskController.cs
+>> Practical Use: Useful when investigating code changes, identifying the commit responsible for a particular line, or understanding when and by whom code was modified.
 
 ### 2. `git bisect`
-
-**Purpose:** Helps identify the commit that introduced a bug by performing a binary search through commit history.
-
-**Example:**
-```bash
-git bisect start
-git bisect bad
-git bisect good <known-good-commit>
-```
-
-Git checks out a commit between the known good and bad commits.
-
-After testing that version, mark it:
-
-```bash
-git bisect good
-```
-
-Or, if the bug still exists:
-
-```bash
-git bisect bad
-```
-
-Continue until Git identifies the commit that introduced the issue.
-
-Finally, finish the investigation:
-
-```bash
-git bisect reset
-```
-
-**Practical Use:** Useful when an application was working previously but started failing after several commits, and we need to identify which commit introduced the problem.
+>> Purpose: Helps identify the commit that introduced a bug by performing a binary search through commit history.
+>> Example: git bisect start,  git bisect bad,  git bisect good <known-good-commit>
+>> Git checks out a commit between the known good and bad commits.
+>> After testing that version, mark it: git bisect good
+Or, if the bug still exists: git bisect bad
+>> Continue until Git identifies the commit that introduced the issue.
+>> Finally, finish the investigation: git bisect reset
+>> Practical Use: Useful when an application was working previously but started failing after several commits, and we need to identify which commit introduced the problem.
 
 ### 3. `git revert`
-
-**Purpose:** Creates a new commit that reverses the changes introduced by an earlier commit.
-
-**Example:**
-```bash
-git revert <commit-hash>
-```
-
-**Practical Use:** Useful when we need to undo an incorrect commit without deleting existing project history.
-
-**Important:** Unlike resetting a branch, `git revert` preserves the existing commit history and is generally suitable for undoing changes already pushed to a shared branch.
+>> Purpose: Creates a new commit that reverses the changes introduced by an earlier commit.
+>> Example: git revert <commit-hash>
+>> Practical Use: Useful when we need to undo an incorrect commit without deleting existing project history.
+>> Important: Unlike resetting a branch, `git revert` preserves the existing commit history and is generally suitable for undoing changes already pushed to a shared branch.
 
 ### 4. `git cherry-pick`
-
-**Purpose:** Applies the changes introduced by a specific existing commit onto the currently checked-out branch.
-
-**Example:**
-```bash
-git cherry-pick <commit-hash>
-```
-
-**Practical Use:** Useful when a particular fix or feature is committed on one branch but is also needed on another branch without merging the entire source branch.
-
-**Important:** Cherry-picking creates a new commit on the current branch. It does not move the original commit from its source branch.
+>> Purpose: Applies the changes introduced by a specific existing commit onto the currently checked-out branch.
+>> Example: git cherry-pick <commit-hash>
+>> Practical Use: Useful when a particular fix or feature is committed on one branch but is also needed on another branch without merging the entire source branch.
+>> Important: Cherry-picking creates a new commit on the current branch. It does not move the original commit from its source branch.
 
 ### 5. `git tag`
-
-**Purpose:** Creates named references to specific commits, commonly used to mark software releases or important project milestones.
-
-**Example:**
-
-Create an annotated version tag:
-
-```bash
-git tag -a v1.0.0 -m "First stable release"
-```
-
-List available tags:
-
-```bash
-git tag
-```
-
-View tag details:
-
-```bash
-git show v1.0.0
-```
-
-Push the tag to GitHub:
-
-```bash
-git push origin v1.0.0
-```
-
-**Practical Use:** Useful for marking important versions of a project, such as the first stable release or a completed major feature.
-
----
+>> Purpose: Creates named references to specific commits, commonly used to mark software releases or important project milestones.
+>> Example: Create an annotated version tag: git tag -a v1.0.0 -m "First stable release"
+>> List available tags: git tag
+>> View tag details: git show v1.0.0
+>> Push the tag to GitHub: git push origin v1.0.0
+>> Practical Use: Useful for marking important versions of a project, such as the first stable release or a completed major feature.
 
 ## Day-07 Learning Summary
 
-Today I learned five additional Git commands:
-
+>> Today I learned five additional Git commands:
 1. `git blame` – Identify who last modified individual lines of code.
 2. `git bisect` – Find the commit that introduced a bug using binary search.
 3. `git revert` – Safely reverse an earlier commit while preserving history.
 4. `git cherry-pick` – Apply a specific commit from another branch.
 5. `git tag` – Mark important commits and project releases.
 
-**Learning Outcome:** Improved understanding of Git history investigation, bug identification, commit recovery, cross-branch commit management, and version tagging.
+>> Learning Outcome: Improved understanding of Git history investigation, bug identification, commit recovery, cross-branch commit management, and version tagging.
 
-## Practical Learning Goal
+>> Status: Day 07 Successfully Completed! ✅
+>> Learning Approach: Learn → Practise → Make Mistakes → Understand → Implement → Document.
 
-Apply these commands in a practice repository to understand how Git helps developers investigate problems, manage changes, and maintain project history in real-world development.
+>> Apply these commands in a practice repository to understand how Git helps developers investigate problems, manage changes, and maintain project history in real-world development.
+
+#100DaysOfCode #GitLearning #GitHubLearning #GitCommands #VersionControl #GitBash #LocalRepository #RemoteRepository #PullRequest #LearningByDoing #DeveloperJourney
