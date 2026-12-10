@@ -1,0 +1,58 @@
+# Day 08 – Git Remote Inspection & File History Management Commands
+
+>> Date: 10 December 2026
+>> Topic: Useful Advanced Git Commands
+
+## Objective
+>> Learn five additional Git commands to inspect remote repositories, track file history, view historical file versions, clean up outdated remote references, and manage staged changes.
+
+### 1. `git ls-remote`
+>> Purpose: Displays references (branches and tags) available in a remote repository without downloading the repository contents.
+>> Example: git ls-remote origin
+>> To view only remote branch references: git ls-remote --heads origin
+>> Practical Use: Useful for checking which branches and tags currently exist on GitHub without changing your local repository.
+
+### 2. `git remote prune`
+>> Purpose: Removes outdated remote-tracking branch references that no longer exist on the remote repository.
+>> Example: git remote prune origin
+>> Practical Use: Useful when branches have been deleted from GitHub after merging Pull Requests, but their old remote-tracking references still appear locally.
+>> Important: This removes stale local remote-tracking references. It does not delete branches from GitHub or remove your local branches.
+
+### 3. `git log --follow`
+>> Purpose: Displays the commit history of a particular file and continues tracking its history even if the file has been renamed.
+>> Example: git log --follow -- README.md
+>> To see a compact history: git log --follow --oneline -- README.md
+>> Practical Use: Useful when investigating the complete history of a file, especially when its name or location has changed over time.
+
+### 4. `git show <commit-hash>:<file-path>`
+>> Purpose: Displays the contents of a particular file as it existed in a specific commit.
+>> Example: git show HEAD~1:README.md
+>> Practical Use: Useful when we want to inspect an older version of a file without changing our current working copy.
+>> Important: Replace `HEAD~1` with the required commit hash or reference and provide the correct file path.
+
+### 5. `git restore --staged`
+>> Purpose: Removes a file from the staging area without deleting its changes from the working directory.
+>> Example: git restore --staged README.md
+>> To unstage all currently staged changes: git restore --staged .
+>> Practical Use: Useful when we accidentally stage an unwanted file using `git add .` and want to remove it from the staging area before committing.
+>> Important: This command does not discard your actual file modifications. Your changes remain in the working directory.
+
+## Day-08 Learning Summary
+
+>> Today I learned five additional Git commands:
+1. `git ls-remote` – Inspect branches and tags available on a remote repository.
+2. `git remote prune` – Remove outdated remote-tracking references.
+3. `git log --follow` – Track file history, including renamed files.
+4. `git show <commit>:<file>` – View a file's contents from an older commit.
+5. `git restore --staged` – Unstage files without losing their modifications.
+
+>> Learning Outcome: Improved understanding of remote repository inspection, file history tracking, historical file versions, and staging management.
+
+## Practical Learning Goal
+
+>> Practice these commands in the `Nilesh-Daily-Learning` repository and understand how Git helps manage remote branches, investigate file history, and correct staging mistakes during daily development.
+
+>> Status: Day 07 Successfully Completed! ✅
+>> Learning Approach: Learn → Practise → Make Mistakes → Understand → Implement → Document.
+
+#100DaysOfCode #GitLearning #GitHubLearning #GitCommands #VersionControl #GitBash #LocalRepository #RemoteRepository #PullRequest #LearningByDoing #DeveloperJourney
